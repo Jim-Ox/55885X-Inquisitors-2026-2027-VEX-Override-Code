@@ -1,16 +1,16 @@
 #include "main.h"
 #include "robotConfigs.h"
 
-// every port is a placeholder until the bot is wired
+// sensor and piston ports are still placeholders
 
-pros::MotorGroup left_motor_group({-99, -99, -99}, pros::MotorGears::blue);
-pros::MotorGroup right_motor_group({99, 99, 99}, pros::MotorGears::blue);
+pros::MotorGroup left_motor_group({1, 2, 4}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({-5, -6, -7}, pros::MotorGears::blue);
 
-pros::MotorGroup cascade({67, 67}, pros::MotorGears::green);
+pros::MotorGroup cascade({8, 9}, pros::MotorGears::green);
 pros::Rotation cascade_sensor(67);
 // both 5.5W, toggle is geared down to 66 rpm
-pros::Motor claw(67, pros::MotorGears::green);
-pros::Motor toggle(67, pros::MotorGears::green);
+pros::Motor claw(20, pros::MotorGears::green);
+pros::Motor toggle(-10, pros::MotorGears::green);
 pros::adi::Pneumatics wedge('A', false);
 
 lemlib::Drivetrain drivetrain(&left_motor_group,
@@ -21,8 +21,8 @@ lemlib::Drivetrain drivetrain(&left_motor_group,
                               2 // horizontal drift, placeholder
 );
 
-pros::Imu imu(10);
-pros::Rotation horizontal_encoder(20);
+pros::Imu imu(67);
+pros::Rotation horizontal_encoder(67);
 pros::Rotation vertical_encoder(67);
 lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_275, -5.75); // placeholder offset
 lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, lemlib::Omniwheel::NEW_275, -2.5); // placeholder offset
