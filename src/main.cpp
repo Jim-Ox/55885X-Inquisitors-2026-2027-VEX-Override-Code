@@ -30,8 +30,6 @@ void opcontrol() {
         else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) claw.move(-127);
         else claw.move(0);
 
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) wedge.toggle();
-
         toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_Y) ? 127 : 0);
 
         pros::delay(10);

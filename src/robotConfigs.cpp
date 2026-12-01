@@ -1,17 +1,16 @@
 #include "main.h"
 #include "robotConfigs.h"
 
-// sensor and piston ports are still placeholders
+// rotation sensor ports are still placeholders, imu and pistons aren't on yet
 
 pros::MotorGroup left_motor_group({1, 2, 4}, pros::MotorGears::blue);
 pros::MotorGroup right_motor_group({-5, -6, -7}, pros::MotorGears::blue);
 
-pros::MotorGroup cascade({8, 9}, pros::MotorGears::green);
+pros::MotorGroup cascade({8, -9}, pros::MotorGears::green);
 pros::Rotation cascade_sensor(67);
 // both 5.5W, toggle is geared down to 66 rpm
 pros::Motor claw(20, pros::MotorGears::green);
 pros::Motor toggle(-10, pros::MotorGears::green);
-pros::adi::Pneumatics wedge('A', false);
 
 lemlib::Drivetrain drivetrain(&left_motor_group,
                               &right_motor_group,
@@ -21,17 +20,17 @@ lemlib::Drivetrain drivetrain(&left_motor_group,
                               2 // horizontal drift, placeholder
 );
 
-pros::Imu imu(67);
 pros::Rotation horizontal_encoder(67);
 pros::Rotation vertical_encoder(67);
 lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_275, -5.75); // placeholder offset
 lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, lemlib::Omniwheel::NEW_275, -2.5); // placeholder offset
 
-lemlib::OdomSensors sensors(&vertical_tracking_wheel,
+// tracking wheels and imu aren't mounted yet, lemlib falls back to the drive motor encoders
+lemlib::OdomSensors sensors(nullptr,
                             nullptr,
-                            &horizontal_tracking_wheel,
                             nullptr,
-                            &imu
+                            nullptr,
+                            nullptr
 );
 
 // placeholder gains, tune once the bot is built

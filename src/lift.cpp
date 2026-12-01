@@ -23,8 +23,8 @@ std::atomic<bool> resetRequested {false};
 float clampHeight(float inches) { return std::clamp(inches, LIFT_MIN_HEIGHT, LIFT_MAX_HEIGHT); }
 }
 
-// rotation sensor reports centidegrees
-float getLiftHeight() { return cascade_sensor.get_position() / 36000.0 * LIFT_INCHES_PER_REV; }
+// motor encoders for now, switch to cascade_sensor (centidegrees) once it's mounted
+float getLiftHeight() { return cascade.get_position() / 360.0 * LIFT_INCHES_PER_REV; }
 
 float getLiftTarget() { return target; }
 
@@ -55,8 +55,9 @@ void liftManual(int power) {
 
 void liftInit() {
     cascade.set_brake_mode_all(pros::MotorBrake::hold);
+    cascade.set_encoder_units_all(pros::MotorEncoderUnits::degrees);
     // lift has to be all the way down on startup
-    cascade_sensor.reset_position();
+    cascade.tare_position_all();
     target = LIFT_MIN_HEIGHT;
 
     pros::Task liftTask([] {
@@ -65,7 +66,10 @@ void liftInit() {
 
             if (!manualMode) {
                 const float height = getLiftHeight();
-                if (target <= LIFT_MIN_HEIGHT && height < LIFT_TOLERANCE) {
+                // a missing or unplugged sensor reads as a huge number, don't drive off that
+                if (!std::isfinite(height) || std::fabs(height) > 1000) {
+                    cascade.move(0);
+                } else if (target <= LIFT_MIN_HEIGHT && height < LIFT_TOLERANCE) {
                     cascade.move(0);
                 } else {
                     const float output = liftPID.update(target - height) + LIFT_KG;

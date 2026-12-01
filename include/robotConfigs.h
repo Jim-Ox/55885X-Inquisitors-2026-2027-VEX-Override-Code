@@ -11,7 +11,6 @@ extern pros::MotorGroup cascade;
 extern pros::Rotation cascade_sensor;
 extern pros::Motor claw;
 extern pros::Motor toggle;
-extern pros::adi::Pneumatics wedge;
 
 extern lemlib::PID liftPID;
 
