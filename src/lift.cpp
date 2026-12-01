@@ -23,7 +23,6 @@ std::atomic<bool> resetRequested {false};
 float clampHeight(float inches) { return std::clamp(inches, LIFT_MIN_HEIGHT, LIFT_MAX_HEIGHT); }
 }
 
-// motor encoders for now, switch to cascade_sensor (centidegrees) once it's mounted
 float getLiftHeight() { return cascade.get_position() / 360.0 * LIFT_INCHES_PER_REV; }
 
 float getLiftTarget() { return target; }
@@ -66,7 +65,7 @@ void liftInit() {
 
             if (!manualMode) {
                 const float height = getLiftHeight();
-                // a missing or unplugged sensor reads as a huge number, don't drive off that
+                // an unplugged motor reads as a huge number, don't drive off that
                 if (!std::isfinite(height) || std::fabs(height) > 1000) {
                     cascade.move(0);
                 } else if (target <= LIFT_MIN_HEIGHT && height < LIFT_TOLERANCE) {

@@ -2,11 +2,13 @@
 #include "robotConfigs.h"
 #include "lift.h"
 #include "selector.h"
+#include "claw.h"
 
 void initialize() {
     selectorInit();
     chassis.calibrate();
     liftInit();
+    clawInit();
 }
 
 void disabled() {}
@@ -26,9 +28,8 @@ void opcontrol() {
         else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) liftManual(-127);
         else liftManual(0);
 
-        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) claw.move(127);
-        else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) claw.move(-127);
-        else claw.move(0);
+        clawControl(master.get_digital(pros::E_CONTROLLER_DIGITAL_R1),
+                    master.get_digital(pros::E_CONTROLLER_DIGITAL_R2));
 
         toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_Y) ? 127 : 0);
 
