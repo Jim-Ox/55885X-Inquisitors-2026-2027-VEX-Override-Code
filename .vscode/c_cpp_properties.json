@@ -4,24 +4,28 @@
       "name": "PROS Project",
       "includePath": [
         "${workspaceFolder}/**",
-        "c:\\Users\\Random Plays\\OneDrive\\Desktop\\Vex C++\\VEX Override\\new\\include"
+        "c:\\Users\\Random Plays\\OneDrive\\Desktop\\Vex C++\\VEX Override\\new\\include",
+        "/Users/jowy/Vex Override/55885X-Inquisitors-2026-2027-VEX-Override-Code/include"
       ],
       "defines": [
         "_DEBUG",
         "UNICODE",
         "_UNICODE"
       ],
-      "compilerPath": "c:\\Users\\Random Plays\\AppData\\Roaming\\Code\\User\\globalStorage\\sigbots.pros\\install\\pros-toolchain-windows\\usr\\bin\\arm-none-eabi-g++",
+      "compilerPath": "/Users/jowy/Library/Application Support/Code/User/globalStorage/sigbots.pros/install/pros-toolchain-macos/bin/arm-none-eabi-g++",
       "cStandard": "gnu11",
       "cppStandard": "gnu++20",
       "intelliSenseMode": "gcc-arm",
       "browse": {
         "path": [
-          "c:\\Users\\Random Plays\\OneDrive\\Desktop\\Vex C++\\VEX Override\\new"
+          "/Users/jowy/Vex Override/55885X-Inquisitors-2026-2027-VEX-Override-Code"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""
-      }
+      },
+      "macFrameworkPath": [
+        "/System/Library/Frameworks"
+      ]
     }
   ],
   "version": 4
