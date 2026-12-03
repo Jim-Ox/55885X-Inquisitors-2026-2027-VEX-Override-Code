@@ -8,8 +8,8 @@ pros::MotorGroup right_motor_group({-5, -6, -7}, pros::MotorGears::blue);
 
 pros::MotorGroup cascade({8, -9}, pros::MotorGears::green);
 // both 5.5W, toggle is geared down to 66 rpm
-pros::Motor claw(20, pros::MotorGears::green);
-pros::Motor toggle(-10, pros::MotorGears::green);
+pros::Motor claw(-20, pros::MotorGears::green);
+pros::Motor toggle(10, pros::MotorGears::green);
 
 lemlib::Drivetrain drivetrain(&left_motor_group,
                               &right_motor_group,

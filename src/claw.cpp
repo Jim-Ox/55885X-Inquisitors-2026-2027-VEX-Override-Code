@@ -34,7 +34,8 @@ void clawControl(bool close, bool open) {
     }
     if (!close) {
         closing = false;
-        claw.move(0);
+        // hold wherever it stopped so the ratchet stays open
+        claw.brake();
         return;
     }
 
