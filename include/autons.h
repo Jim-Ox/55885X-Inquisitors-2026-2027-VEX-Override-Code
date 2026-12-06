@@ -10,6 +10,8 @@ struct Auton {
     const lv_image_dsc_t* image = nullptr;
 };
 
+extern void testAuton();
+
 extern const Auton autons[];
 extern const int autonCount;
 

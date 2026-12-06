@@ -3,39 +3,42 @@
 
 // rotation sensor ports are still placeholders, imu and pistons aren't on yet
 
-pros::MotorGroup left_motor_group({1, 2, 4}, pros::MotorGears::blue);
-pros::MotorGroup right_motor_group({-5, -6, -7}, pros::MotorGears::blue);
+pros::adi::Pneumatics Wedge('A', false);
 
-pros::MotorGroup cascade({8, -9}, pros::MotorGears::green);
+pros::MotorGroup left_motor_group({1, 2, 4}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({-8, -9, -10}, pros::MotorGears::blue);
+
+pros::MotorGroup cascade({6, -7}, pros::MotorGears::green);
 // both 5.5W, toggle is geared down to 66 rpm
 pros::Motor claw(-20, pros::MotorGears::green);
-pros::Motor toggle(10, pros::MotorGears::green);
+pros::Motor toggle(5, pros::MotorGears::green);
 
-lemlib::Drivetrain drivetrain(&left_motor_group,
-                              &right_motor_group,
-                              10, // track width, placeholder
+lemlib::Drivetrain drivetrain(&right_motor_group,
+                             &left_motor_group,
+                              10.726, // track width, 10.726
                               lemlib::Omniwheel::NEW_325,
                               450, // rpm
                               2 // horizontal drift, placeholder
 );
 
-pros::Rotation horizontal_encoder(67);
-pros::Rotation vertical_encoder(67);
-lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, lemlib::Omniwheel::NEW_275, -5.75); // placeholder offset
-lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, lemlib::Omniwheel::NEW_275, -2.5); // placeholder offset
+pros::Imu imu(19);
+pros::Rotation horizontal_encoder(17);
+pros::Rotation vertical_encoder(18);
+lemlib::TrackingWheel horizontal_tracking_wheel(&horizontal_encoder, 2, -0.436749); // placeholder offset
+lemlib::TrackingWheel vertical_tracking_wheel(&vertical_encoder, 2, -0.812992); // placeholder offset
 
 // tracking wheels and imu aren't mounted yet, lemlib falls back to the drive motor encoders
-lemlib::OdomSensors sensors(nullptr,
+lemlib::OdomSensors sensors(&vertical_tracking_wheel,
                             nullptr,
+                            &horizontal_tracking_wheel,
                             nullptr,
-                            nullptr,
-                            nullptr
+                            &imu
 );
 
 // placeholder gains, tune once the bot is built
-lemlib::ControllerSettings lateral_controller(10, // kP
+lemlib::ControllerSettings lateral_controller(12, // kP 12
                                               0, // kI
-                                              3, // kD
+                                              80, // kD 80
                                               3, // anti windup
                                               1, // small error range inches
                                               100, // small error timeout ms
@@ -45,15 +48,28 @@ lemlib::ControllerSettings lateral_controller(10, // kP
 );
 
 // placeholder gains
-lemlib::ControllerSettings angular_controller(2, // kP
-                                              0, // kI
-                                              10, // kD
-                                              3, // anti windup
-                                              1, // small error range degrees
-                                              100, // small error timeout ms
-                                              3, // large error range degrees
-                                              500, // large error timeout ms
-                                              0 // slew
+lemlib::ControllerSettings angular_controller(8, // proportional gain (kP) 8
+                                             0, // integral gain (kI)
+                                             74.35, // derivative gain (kD) 74.35
+                                             0, // anti windup
+                                             1, // small error range, in degrees
+                                             100, // small error range timeout, in milliseconds
+                                             3, // large error range, in degrees
+                                             500, // large error range timeout, in milliseconds
+                                             0 // maximum acceleration (slew)
+);
+
+
+// input curve for throttle input during driver control
+lemlib::ExpoDriveCurve throttleCurve(3, // joystick deadband out of 127
+                                     5, // minimum output where drivetrain will move out of 127
+                                     1.019 // expo curve gain
+);
+
+// input curve for steer input during driver control
+lemlib::ExpoDriveCurve steerCurve(3, // joystick deadband out of 127
+                                  5, // minimum output where drivetrain will move out of 127
+                                  1.019 // expo curve gain
 );
 
 // placeholder gains, output is motor power -127 to 127, error is inches
@@ -64,8 +80,11 @@ lemlib::PID liftPID(10, // kP
                     true // reset integral on sign flip
 );
 
-lemlib::Chassis chassis(drivetrain,
-                        lateral_controller,
-                        angular_controller,
-                        sensors
+// create the chassis
+lemlib::Chassis chassis(drivetrain, 
+    lateral_controller, 
+    angular_controller, 
+    sensors, 
+    &throttleCurve, 
+    &steerCurve
 );

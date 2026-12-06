@@ -11,6 +11,8 @@ extern pros::MotorGroup cascade;
 extern pros::Motor claw;
 extern pros::Motor toggle;
 
+extern pros::adi::Pneumatics Wedge;
+
 extern lemlib::PID liftPID;
 
 #endif
