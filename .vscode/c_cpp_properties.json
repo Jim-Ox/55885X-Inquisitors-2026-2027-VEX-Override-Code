@@ -13,13 +13,13 @@
         "UNICODE",
         "_UNICODE"
       ],
-      "compilerPath": "c:\\Users\\james\\AppData\\Roaming\\Code\\User\\globalStorage\\sigbots.pros\\install\\pros-toolchain-windows\\usr\\bin\\arm-none-eabi-g++",
+      "compilerPath": "/Users/jowy/Library/Application Support/Code/User/globalStorage/sigbots.pros/install/pros-toolchain-macos/bin/arm-none-eabi-g++",
       "cStandard": "gnu11",
       "cppStandard": "gnu++20",
       "intelliSenseMode": "gcc-arm",
       "browse": {
         "path": [
-          "c:\\55885X-Inquisitors-2026-2027-VEX-Override-Code"
+          "/Users/jowy/Vex Override/55885X-Inquisitors-2026-2027-VEX-Override-Code"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""

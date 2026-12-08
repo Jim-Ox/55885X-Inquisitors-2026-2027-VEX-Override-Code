@@ -5,12 +5,11 @@
 #include <atomic>
 #include <cmath>
 
-// 18T 9P sprocket moves 18 * 0.385in of chain per turn
-// multiply by the stage count to measure the top stage instead of the first
+// left over from the chain cad, the lift is a winch so these aren't real inches until the spool size is known
 constexpr float LIFT_INCHES_PER_REV = 18 * 0.385;
 constexpr float LIFT_MIN_HEIGHT = 0;
-// placeholder, robot is 43.5in fully up so this is 43.5 minus the starting height
-constexpr float LIFT_MAX_HEIGHT = 20;
+// placeholder set high so it never stops early, raise the lift to the top and copy the lift number from the brain screen
+constexpr float LIFT_MAX_HEIGHT = 500;
 constexpr float LIFT_TOLERANCE = 0.25;
 // placeholder, power needed to hold the lift up against gravity
 constexpr float LIFT_KG = 0;
@@ -43,6 +42,10 @@ void waitUntilLiftSettled(int timeoutMs) {
 }
 
 void liftManual(int power) {
+    // past zero the winch winds the string back up and the lift rises again
+    if (power < 0 && getLiftHeight() <= LIFT_MIN_HEIGHT) power = 0;
+    if (power > 0 && getLiftHeight() >= LIFT_MAX_HEIGHT) power = 0;
+
     if (power != 0) {
         manualMode = true;
         cascade.move(power);

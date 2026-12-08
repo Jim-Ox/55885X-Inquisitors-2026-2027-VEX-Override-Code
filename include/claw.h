@@ -3,5 +3,6 @@
 
 void clawInit();
 void clawControl(bool close, bool open);
+void clawOpenFor(int ms);
 
 #endif

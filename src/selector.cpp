@@ -2,6 +2,7 @@
 #include "robotConfigs.h"
 #include "selector.h"
 #include "autons.h"
+#include "lift.h"
 #include <atomic>
 #include <cstdio>
 #include <vector>
@@ -82,8 +83,9 @@ void onAlliancePressed(lv_event_t*) {
 
 void updatePose(lv_timer_t*) {
     const lemlib::Pose pose = chassis.getPose();
-    char text[48];
-    snprintf(text, sizeof(text), "x %.1f   y %.1f   h %.1f", pose.x, pose.y, pose.theta);
+    char text[96];
+    snprintf(text, sizeof(text), "lift %.1f   claw %.0fC %dmA\nx %.1f   y %.1f   h %.1f", getLiftHeight(),
+             claw.get_temperature(), static_cast<int>(claw.get_current_draw()), pose.x, pose.y, pose.theta);
     lv_label_set_text(poseLabel, text);
 }
 } // namespace
