@@ -12,7 +12,6 @@ constexpr float STRAIGHT_KP = 3;
 constexpr int STICK_DEADBAND = 5;
 
 void initialize() {
-    //set gearing for each motor for 55W drivetrain
     left_motor_group.set_gearing(pros::v5::MotorGears::green, 0); // Port -8 (5.5W 200 RPM)
     left_motor_group.set_gearing(pros::v5::MotorGears::blue, 1);  // Port -9 (600 RPM)
     left_motor_group.set_gearing(pros::v5::MotorGears::blue, 2);  // Port -10 (600 RPM)
@@ -43,7 +42,6 @@ void opcontrol() {
         const int throttle = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         int turn = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 
-        // when only driving forward or back, steer back to the heading we started on
         if (std::abs(turn) < STICK_DEADBAND && std::abs(throttle) > STICK_DEADBAND) {
             if (!drivingStraight) {
                 drivingStraight = true;
@@ -63,7 +61,12 @@ void opcontrol() {
         clawControl(master.get_digital(pros::E_CONTROLLER_DIGITAL_L1),
                     master.get_digital(pros::E_CONTROLLER_DIGITAL_Y));
 
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) Wedge.toggle();
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) Wedge.toggle();
+        // remove later
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            setRedAlliance(false);
+            leftAuton();
+        }
 
         toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_B) ? 127 : 0);
 

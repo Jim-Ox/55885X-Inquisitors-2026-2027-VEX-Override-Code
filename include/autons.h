@@ -6,11 +6,11 @@ struct Auton {
     const char* name;
     const char* description;
     void (*run)();
-    // nullptr shows newjeans, keep images 110x110 or smaller
     const lv_image_dsc_t* image = nullptr;
 };
 
 extern void testAuton();
+extern void leftAuton();
 
 extern const Auton autons[];
 extern const int autonCount;

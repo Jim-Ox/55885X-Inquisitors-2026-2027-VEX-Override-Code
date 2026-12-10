@@ -4,5 +4,6 @@
 void selectorInit();
 void runSelectedAuton();
 bool isRedAlliance();
+void setRedAlliance(bool isRed);
 
 #endif

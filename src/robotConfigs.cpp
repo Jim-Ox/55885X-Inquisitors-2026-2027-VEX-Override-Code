@@ -7,7 +7,6 @@ pros::MotorGroup left_motor_group({-8, -9, -10}, pros::MotorGears::blue);
 pros::MotorGroup right_motor_group({1, 2, 4}, pros::MotorGears::blue);
 
 pros::MotorGroup cascade({6, -7}, pros::MotorGears::red);
-// both 5.5W, toggle is geared down to 66 rpm
 pros::Motor claw(-20, pros::MotorGears::green);
 pros::Motor toggle(5, pros::MotorGears::green);
 
@@ -32,9 +31,9 @@ lemlib::OdomSensors sensors(&vertical_tracking_wheel,
                             &imu
 );
 
-lemlib::ControllerSettings lateral_controller(12, // kP 12
+lemlib::ControllerSettings lateral_controller(12, // kP
                                               0, // kI
-                                              80, // kD 80
+                                              80, // kD
                                               3, // anti windup
                                               1, // small error range inches
                                               100, // small error timeout ms
@@ -43,9 +42,9 @@ lemlib::ControllerSettings lateral_controller(12, // kP 12
                                               20 // slew
 );
 
-lemlib::ControllerSettings angular_controller(8, // proportional gain (kP) 8
+lemlib::ControllerSettings angular_controller(8, // proportional gain (kP)
                                              0, // integral gain (kI)
-                                             74.35, // derivative gain (kD) 74.35
+                                             74.35, // derivative gain (kD)
                                              0, // anti windup
                                              1, // small error range, in degrees
                                              100, // small error range timeout, in milliseconds
@@ -67,9 +66,9 @@ lemlib::ExpoDriveCurve steerCurve(3, // joystick deadband out of 127
                                   1.019 // expo curve gain
 );
 
-// placeholder gains, output is motor power -127 to 127, error is inches
+// placeholder gains, kI adds power while the lift sits short of its target so it lands at the same height with or without a pin
 lemlib::PID liftPID(10, // kP
-                    0, // kI
+                    0.2, // kI
                     0, // kD
                     2, // anti windup inches
                     true // reset integral on sign flip

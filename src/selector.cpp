@@ -83,14 +83,20 @@ void onAlliancePressed(lv_event_t*) {
 
 void updatePose(lv_timer_t*) {
     const lemlib::Pose pose = chassis.getPose();
-    char text[96];
-    snprintf(text, sizeof(text), "lift %.1f   claw %.0fC %dmA\nx %.1f   y %.1f   h %.1f", getLiftHeight(),
-             claw.get_temperature(), static_cast<int>(claw.get_current_draw()), pose.x, pose.y, pose.theta);
+    char text[128];
+    snprintf(text, sizeof(text), "lift %.2f   target %.2f   %.0fdeg\nclaw %.0fC %dmA\nx %.1f   y %.1f   h %.1f",
+             getLiftHeight(), getLiftTarget(), getLiftDegrees(), claw.get_temperature(),
+             static_cast<int>(claw.get_current_draw()), pose.x, pose.y, pose.theta);
     lv_label_set_text(poseLabel, text);
 }
-} // namespace
+}
 
 bool isRedAlliance() { return red; }
+
+void setRedAlliance(bool isRed) {
+    red = isRed;
+    lv_async_call([](void*) { refresh(); }, nullptr);
+}
 
 void runSelectedAuton() {
     const Auton& auton = autons[selected];
