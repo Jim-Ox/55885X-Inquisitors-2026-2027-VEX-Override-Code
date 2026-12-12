@@ -19,6 +19,8 @@ void initialize() {
     right_motor_group.set_gearing(pros::v5::MotorGears::blue, 1);  // Port 2 (600 RPM)
     right_motor_group.set_gearing(pros::v5::MotorGears::green, 2); // Port 4 (5.5W 200 RPM)
 
+    Wedge.retract();
+
     selectorInit();
     liftInit();
     clawInit();
@@ -61,14 +63,19 @@ void opcontrol() {
         clawControl(master.get_digital(pros::E_CONTROLLER_DIGITAL_L1),
                     master.get_digital(pros::E_CONTROLLER_DIGITAL_Y));
 
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) Wedge.toggle();
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) Wedge.toggle();
         toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_B) ? 127 : 0);
 
-        /*
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            rightAuton();
+        
+        /*if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            leftAuton();
+        }*/
+
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+            Wedge.toggle();
         }
 
+        /*
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) moveLiftBy(0.25);
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) moveLiftBy(-0.25);*/
 

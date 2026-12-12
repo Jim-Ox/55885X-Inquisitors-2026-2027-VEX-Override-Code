@@ -35,7 +35,7 @@ constexpr AutonSpots LEFT_SPOTS {false,
     24.0, 22.0, 180.0,
     24.0, 38.0, 135.0,
     38.5, 22.5, 135.0,
-    29, 16, -90.0,
+    29, 15.5, -91.0,
     0, 0, 0,
     0, 0, 0, 0, 0,
     0, 0, 0,
@@ -48,7 +48,7 @@ constexpr AutonSpots RIGHT_SPOTS {false,
     -24.0, 22.0, -180.0,
     -24.0, 38.0, -135.0,
     -38.5, 22.5, -135.0,
-    -29, 16, 90.0,
+    -29, 15.5, 91.0,
     0, 0, 0,
     0, 0, 0, 0, 0,
     0, 0, 0,
@@ -56,14 +56,14 @@ constexpr AutonSpots RIGHT_SPOTS {false,
     0, 0, 0,
     0, 0, 0,};
 
-constexpr int TOGGLE_SPIN_MS = 650;
+constexpr int TOGGLE_SPIN_MS = 655;
 constexpr int RELEASE_MS = 250;
 constexpr uint32_t PIN_SEEK_TIMEOUT_MS = 2250;
 constexpr uint32_t PIN_SEEK_SPINUP_MS = 150;
 constexpr uint32_t PIN_GRAB_TIME_MS = 50;
 
 void goToPin() {
-    chassis.arcade(24, 0, true);
+    chassis.arcade(16, 0, true);
     uint32_t start = pros::millis();
     uint32_t highSince = 0;
     while (pros::millis() - start < PIN_SEEK_TIMEOUT_MS) {

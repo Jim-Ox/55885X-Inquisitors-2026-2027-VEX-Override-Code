@@ -1,7 +1,7 @@
 #include "main.h"
 #include "robotConfigs.h"
 
-pros::adi::Pneumatics Wedge('A', false);
+pros::adi::Pneumatics Wedge('B', false);
 
 pros::MotorGroup left_motor_group({-8, -9, -10}, pros::MotorGears::blue);
 pros::MotorGroup right_motor_group({1, 2, 4}, pros::MotorGears::blue);
