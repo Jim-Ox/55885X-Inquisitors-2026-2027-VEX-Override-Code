@@ -3,14 +3,19 @@
 
 struct LiftHeights {
     float rest;
+    float pinHeight;
     float first;
+    float mid;
     float second;
+    float secondMid;
     float third;
+    float thirdMid;
     float fourth;
     float max;
-    float blackGoal;
+    float blackGoal1;
+    float blackGoal2;
 };
-constexpr LiftHeights LIFT_HEIGHTS {0.00, 2.25, 3.00, 8.50, 13.75, 23.25, 5.50};
+constexpr LiftHeights LIFT_HEIGHTS {0.00, 1.00, 3.00, 4.25, 3.00, 9.50, 8.50, 16.50, 13.75, 23.25, 5.50, 0};
 
 void liftInit();
 void setLiftHeight(float inches);

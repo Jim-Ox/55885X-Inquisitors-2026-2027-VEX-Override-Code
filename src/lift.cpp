@@ -22,8 +22,8 @@ constexpr float LIFT_TOLERANCE = 0.25;
 // placeholder, power needed to hold the lift up against gravity
 constexpr float LIFT_KG = 5;
 // placeholders, least power used to go up or down so small moves don't crawl
-constexpr float LIFT_MIN_UP_POWER = 50;
-constexpr float LIFT_MIN_DOWN_POWER = 50;
+constexpr float LIFT_MIN_UP_POWER = 127;
+constexpr float LIFT_MIN_DOWN_POWER = 127;
 
 namespace {
 std::atomic<float> target {0};

@@ -62,13 +62,15 @@ void opcontrol() {
                     master.get_digital(pros::E_CONTROLLER_DIGITAL_Y));
 
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) Wedge.toggle();
-        // remove later
+        toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_B) ? 127 : 0);
+
+        /*
         if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            setRedAlliance(false);
-            leftAuton();
+            rightAuton();
         }
 
-        toggle.move(master.get_digital(pros::E_CONTROLLER_DIGITAL_B) ? 127 : 0);
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) moveLiftBy(0.25);
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) moveLiftBy(-0.25);*/
 
         pros::delay(10);
     }

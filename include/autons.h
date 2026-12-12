@@ -11,6 +11,7 @@ struct Auton {
 
 extern void testAuton();
 extern void leftAuton();
+extern void rightAuton();
 
 extern const Auton autons[];
 extern const int autonCount;
